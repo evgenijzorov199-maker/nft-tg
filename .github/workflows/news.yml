@@ -6,17 +6,50 @@ on:
     - cron: '*/30 * * * *'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   news:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Fetch public posts
+      - uses: actions/checkout@v4
+
+      - name: Install parser
+        run: pip install beautifulsoup4
+
+      - name: Update news
         run: |
-          curl -fLsS --max-time 30 https://t.me/s/owls_gift -o telegram.html
-      - name: Upload news snapshot
-        uses: actions/upload-artifact@v4
-        with:
-          name: telegram-news
-          path: telegram.html
+          curl -fLsS --max-time 30 https://t.me/s/owls_gift -o /tmp/channel.html
+
+          python <<'PY'
+          import json
+          from bs4 import BeautifulSoup
+
+          with open('/tmp/channel.html') as f:
+              soup = BeautifulSoup(f.read(), 'html.parser')
+
+          news = []
+          for post in soup.select('.tgme_widget_message'):
+              text = post.select_one('.tgme_widget_message_text')
+              link = post.select_one('.tgme_widget_message_date')
+              if text and link:
+                  news.append({
+                      'text': text.get_text('\n', strip=True),
+                      'url': link.get('href')
+                  })
+
+          if not news:
+              raise SystemExit('No posts found')
+
+          with open('news.json', 'w', encoding='utf-8') as f:
+              json.dump(news[::-1][:10], f, ensure_ascii=False, indent=2)
+          PY
+
+      - name: Save news
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json
+          git diff --cached --quiet || git commit -m "Update Telegram news"
+          git push
