@@ -1,5 +1,4 @@
-
-<!doctype html>
+ <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -20,7 +19,7 @@ h2{color:#efcc83;font-size:clamp(22px,5vw,32px)}
 p{color:#c8c2b8}
 .owl{width:130px;margin:auto;filter:drop-shadow(0 0 22px #c9974355)}
 .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0}
-.btn{padding:14px 24px;border:1px solid #d9b46d;border-radius:12px;text-decoration:none;font-weight:700;background:linear-gradient(120deg,#f5d998,#bc8a3b);color:#17120b}
+.btn{display:inline-block;padding:14px 24px;border:1px solid #d9b46d;border-radius:12px;text-decoration:none;font-weight:700;background:linear-gradient(120deg,#f5d998,#bc8a3b);color:#17120b}
 .btn.alt{background:#171419;color:#efcc83}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .tile{border:1px solid #59462a;background:#151418e8;border-radius:18px;padding:20px;overflow-wrap:anywhere}
@@ -32,15 +31,70 @@ section{margin:45px 0}
 .team .tile{max-width:550px;margin:auto}
 footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e}
 .spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#edc36f;box-shadow:0 0 8px #edc36f;pointer-events:none;animation:drift linear infinite;opacity:.4}
-@keyframes drift{from{transform:translateY(105vh);opacity:0}30%{opacity:.65}to{transform:translateY(-10vh);opacity:0}}
-@media(prefers-reduced-motion:reduce){.spark{display:none}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}.btn{width:100%}}
-.news-list{display:grid;gap:15px}
-.news-card{padding:22px;background:#151418;border:1px solid #59462a;border-radius:18px;overflow-wrap:anywhere}
+@keyframes drift{
+from{transform:translateY(105vh);opacity:0}
+30%{opacity:.65}
+to{transform:translateY(-10vh);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+.spark{display:none}
+}
+@media(max-width:360px){
+.grid{grid-template-columns:1fr}
+.btn{width:100%}
+}
+.news-list{display:grid;gap:20px}
+.news-card{
+padding:20px;
+background:linear-gradient(145deg,#1c191a,#121215);
+border:1px solid #59462a;
+border-radius:18px;
+overflow-wrap:anywhere;
+overflow:hidden;
+}
 .news-card p{white-space:pre-wrap}
-.news-card a{display:inline-block;margin-top:10px;font-weight:700;text-decoration:none}
-.news-label{color:#efcc83;font-size:12px;letter-spacing:2px}
+.news-label{
+color:#efcc83;
+font-size:13px;
+letter-spacing:2px;
+font-weight:700;
+}
 .news-status{font-size:13px;color:#b4aa96}
+.news-date{
+font-size:12px;
+color:#aaa092;
+margin-top:5px;
+}
+.news-media{
+display:grid;
+gap:12px;
+margin:15px 0;
+}
+.news-media img,
+.news-media video{
+display:block;
+width:100%;
+max-height:550px;
+object-fit:contain;
+border-radius:12px;
+background:#080808;
+border:1px solid #59462a;
+}
+.news-link{
+display:block;
+padding:12px;
+margin-top:16px;
+text-align:center;
+border:1px solid #d9b46d;
+border-radius:10px;
+color:#efcc83;
+text-decoration:none;
+font-weight:700;
+}
+.news-link:hover{
+background:#d9b46d;
+color:#17120b;
+}
 </style>
 </head>
 <body>
@@ -54,6 +108,7 @@ footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c
 </header>
 
 <main>
+
 <div class="hero">
 <svg class="owl" viewBox="0 0 120 120" role="img" aria-label="Золотая сова">
 <g fill="#191510" stroke="#e6bd72" stroke-width="3" stroke-linejoin="round">
@@ -130,6 +185,7 @@ footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c
 <p>108 подписчиков на момент создания сайта.</p>
 <a class="btn" href="https://t.me/owls_gift">Открыть канал</a>
 </section>
+
 </main>
 
 <footer>
@@ -138,6 +194,7 @@ footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c
 </footer>
 
 <script>
+
 const root=document.getElementById('particles');
 
 for(let i=0;i<28;i++){
@@ -149,11 +206,24 @@ s.style.animationDelay=(-i*1.7)+'s';
 root.appendChild(s);
 }
 
+function safeUrl(value){
+try{
+const url=new URL(value);
+return url.protocol==='https:' ? url.href : null;
+}catch{
+return null;
+}
+}
+
+let previousNews='';
+
 async function loadNews(){
+
 const list=document.getElementById('news-list');
 const status=document.getElementById('news-status');
 
 try{
+
 const response=await fetch(
 'https://raw.githubusercontent.com/evgenijzorov199-maker/nft-tg/main/news.json',
 {cache:'no-store'}
@@ -162,12 +232,23 @@ const response=await fetch(
 if(!response.ok)throw new Error('Loading error');
 
 const posts=await response.json();
-if(!Array.isArray(posts))throw new Error('Invalid data');
+
+if(!Array.isArray(posts)){
+throw new Error('Invalid data');
+}
+
+const snapshot=JSON.stringify(posts);
+
+if(snapshot===previousNews){
+status.textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');
+return;
+}
 
 const fragment=document.createDocumentFragment();
 
-posts.slice(0,5).forEach(post=>{
-if(typeof post.text!=='string')return;
+posts.slice(0,10).forEach(post=>{
+
+if(!post || typeof post.text!=='string')return;
 
 const card=document.createElement('article');
 card.className='news-card';
@@ -176,24 +257,119 @@ const label=document.createElement('div');
 label.className='news-label';
 label.textContent='♛ NFT.tg';
 
-const text=document.createElement('p');
-text.textContent=post.text;
+card.appendChild(label);
 
-card.append(label,text);
-fragment.appendChild(card);
+if(post.date){
+
+const parsedDate=new Date(post.date);
+
+if(!isNaN(parsedDate.getTime())){
+const date=document.createElement('div');
+date.className='news-date';
+date.textContent=parsedDate.toLocaleString('ru-RU');
+card.appendChild(date);
+}
+}
+
+const media=document.createElement('div');
+media.className='news-media';
+
+if(Array.isArray(post.photos)){
+
+post.photos.forEach(src=>{
+
+const url=safeUrl(src);
+if(!url)return;
+
+const img=document.createElement('img');
+
+img.src=url;
+img.alt='Фото публикации NFT.tg';
+img.loading='lazy';
+
+img.onerror=()=>img.remove();
+
+media.appendChild(img);
+
 });
 
+}
+
+if(Array.isArray(post.videos)){
+
+post.videos.forEach(src=>{
+
+const url=safeUrl(src);
+if(!url)return;
+
+const video=document.createElement('video');
+
+video.src=url;
+video.controls=true;
+video.playsInline=true;
+video.preload='none';
+
+video.onerror=()=>video.remove();
+
+media.appendChild(video);
+
+});
+
+}
+
+if(media.children.length){
+card.appendChild(media);
+}
+
+if(post.text){
+
+const text=document.createElement('p');
+text.textContent=post.text;
+card.appendChild(text);
+
+}
+
+const postUrl=safeUrl(post.url);
+
+if(postUrl && new URL(postUrl).hostname==='t.me'){
+
+const link=document.createElement('a');
+
+link.className='news-link';
+link.href=postUrl;
+link.target='_blank';
+link.rel='noopener noreferrer';
+link.textContent='✦ Открыть публикацию в Telegram';
+
+card.appendChild(link);
+
+}
+
+fragment.appendChild(card);
+
+});
+
+if(!fragment.children.length){
+throw new Error('No news');
+}
+
 list.replaceChildren(fragment);
+
+previousNews=snapshot;
+
 status.textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');
 
 }catch(error){
+
 status.textContent='Не удалось обновить новости. Попробуем снова автоматически.';
+
 }
+
 }
 
 loadNews();
 setInterval(loadNews,300000);
-</script>
 
+</script>
 </body>
 </html>
