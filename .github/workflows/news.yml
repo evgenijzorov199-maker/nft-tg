@@ -24,19 +24,43 @@ jobs:
 
           python <<'PY'
           import json
+          import re
           from bs4 import BeautifulSoup
 
-          with open('/tmp/channel.html') as f:
+          with open('/tmp/channel.html', encoding='utf-8') as f:
               soup = BeautifulSoup(f.read(), 'html.parser')
 
           news = []
+
           for post in soup.select('.tgme_widget_message'):
               text = post.select_one('.tgme_widget_message_text')
               link = post.select_one('.tgme_widget_message_date')
-              if text and link:
+              date = post.select_one('time')
+
+              photos = []
+              videos = []
+
+              for photo in post.select('.tgme_widget_message_photo_wrap'):
+                  style = photo.get('style', '')
+                  match = re.search(r"url\(['\"]?(.*?)['\"]?\)", style)
+                  if match:
+                      photos.append(match.group(1))
+
+              for video in post.select('video'):
+                  src = video.get('src')
+                  if not src:
+                      source = video.select_one('source')
+                      src = source.get('src') if source else None
+                  if src:
+                      videos.append(src)
+
+              if link and (text or photos or videos):
                   news.append({
-                      'text': text.get_text('\n', strip=True),
-                      'url': link.get('href')
+                      'text': text.get_text('\n', strip=True) if text else '',
+                      'url': link.get('href'),
+                      'date': date.get('datetime', '') if date else '',
+                      'photos': photos,
+                      'videos': videos
                   })
 
           if not news:
