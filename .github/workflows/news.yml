@@ -25,6 +25,7 @@ jobs:
           python <<'PY'
           import json
           import re
+          from datetime import datetime, timezone
           from bs4 import BeautifulSoup
 
           with open('/tmp/channel.html', encoding='utf-8') as f:
@@ -68,12 +69,38 @@ jobs:
 
           with open('news.json', 'w', encoding='utf-8') as f:
               json.dump(news[::-1][:10], f, ensure_ascii=False, indent=2)
+
+          counter = soup.select_one('.tgme_channel_info_counter')
+
+          for counter in soup.select('.tgme_channel_info_counter'):
+              label = counter.select_one('.counter_type')
+              value = counter.select_one('.counter_value')
+
+              if not label or not value:
+                  continue
+
+              if 'subscriber' in label.get_text(strip=True).lower():
+                  count = value.get_text(strip=True)
+
+                  with open('stats.json', 'w', encoding='utf-8') as f:
+                      json.dump({
+                          'subscribers': count,
+                          'updated': datetime.now(timezone.utc).isoformat()
+                      }, f, ensure_ascii=False, indent=2)
+
+                  print('Subscribers:', count)
+                  break
+          else:
+              print('Subscriber count not found')
           PY
 
-      - name: Save news
+      - name: Save news and stats
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add news.json
-          git diff --cached --quiet || git commit -m "Update Telegram news"
+          if [ -f stats.json ]; then
+            git add stats.json
+          fi
+          git diff --cached --quiet || git commit -m "Update Telegram news and stats"
           git push
