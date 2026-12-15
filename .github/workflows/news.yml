@@ -1,0 +1,22 @@
+name: Telegram News
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/30 * * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public posts
+        run: |
+          curl -fLsS --max-time 30 https://t.me/s/owls_gift -o telegram.html
+      - name: Upload news snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: telegram-news
+          path: telegram.html
