@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NFT.tg | Сообщество</title>
+<title>NFT.tg | Официальный сайт сообщества</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -25,11 +26,44 @@ header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-betw
 .menu-footer{margin-top:35px;padding-top:20px;border-top:1px solid #59462a;text-align:center;color:#c6a76e;font-size:13px}
 a{color:#ebca85}
 main{max-width:1000px;margin:auto;padding:20px}
-.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at center,#8a602528,transparent 70%)}
+.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at center,#7135b52b,transparent 70%)}
 h1{font-size:clamp(52px,12vw,100px);line-height:1;margin:18px 0;color:#efcc83;letter-spacing:-4px}
 h2{color:#efcc83;font-size:clamp(22px,5vw,32px)}
 p{color:#c8c2b8}
-.owl{width:130px;margin:auto;filter:drop-shadow(0 0 22px #c9974355)}
+
+.owl{
+display:block;
+width:210px;
+max-width:80%;
+margin:auto;
+animation:owlFloat 4s ease-in-out infinite;
+filter:drop-shadow(0 0 24px #a855f788);
+}
+
+@keyframes owlFloat{
+0%,100%{
+transform:translateY(0);
+filter:drop-shadow(0 0 18px #9333ea88);
+}
+50%{
+transform:translateY(-8px);
+filter:drop-shadow(0 0 35px #c084fcbb);
+}
+}
+
+.official-label{
+color:#d8b4fe;
+font-size:12px;
+letter-spacing:2px;
+font-weight:800;
+border:1px solid #9333ea;
+border-radius:30px;
+display:inline-block;
+padding:9px 16px;
+background:#9333ea18;
+box-shadow:0 0 20px #9333ea25;
+}
+
 .buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0}
 .btn{display:inline-block;padding:14px 24px;border:1px solid #d9b46d;border-radius:12px;text-decoration:none;font-weight:700;background:linear-gradient(120deg,#f5d998,#bc8a3b);color:#17120b}
 .btn.alt{background:#171419;color:#efcc83}
@@ -41,7 +75,7 @@ p{color:#c8c2b8}
 section{margin:45px 0}
 .team{text-align:center}
 .team .tile{max-width:550px;margin:auto}
-footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e}
+footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e;font-size:13px}
 .spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#edc36f;box-shadow:0 0 8px #edc36f;pointer-events:none;animation:drift linear infinite;opacity:.4}
 @keyframes drift{
 from{transform:translateY(105vh);opacity:0}
@@ -50,6 +84,7 @@ to{transform:translateY(-10vh);opacity:0}
 }
 @media(prefers-reduced-motion:reduce){
 .spark{display:none}
+.owl{animation:none}
 html{scroll-behavior:auto}
 .side-menu,.menu-overlay{transition:none}
 }
@@ -91,6 +126,7 @@ html{scroll-behavior:auto}
 <div class="menu-overlay" id="menu-overlay"></div>
 
 <nav class="side-menu" id="side-menu" aria-label="Навигация" inert>
+
 <div class="menu-top">
 <div class="menu-title">♛ NFT.tg</div>
 <button class="menu-close" id="menu-close" aria-label="Закрыть меню">×</button>
@@ -114,25 +150,143 @@ html{scroll-behavior:auto}
 <br>
 С теплом и душой.
 </div>
+
 </nav>
 
 <main>
 
 <div class="hero" id="home">
 
-<svg class="owl" viewBox="0 0 120 120" role="img" aria-label="Золотая сова">
-<g fill="#191510" stroke="#e6bd72" stroke-width="3" stroke-linejoin="round">
-<path d="M20 15L45 30Q60 23 75 30L100 15L96 62Q96 96 60 111Q24 96 24 62Z"/>
-<path d="M25 42Q43 25 60 49Q77 25 95 42L86 76L60 96L34 76Z"/>
-<circle cx="43" cy="54" r="13"/>
-<circle cx="77" cy="54" r="13"/>
-<path d="M54 72L60 82L66 72Z" fill="#e6bd72"/>
-<circle cx="43" cy="54" r="5" fill="#e6bd72"/>
-<circle cx="77" cy="54" r="5" fill="#e6bd72"/>
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова NFT.tg">
+
+<defs>
+
+<linearGradient id="purpleBody" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#e9d5ff"/>
+<stop offset="25%" stop-color="#a855f7"/>
+<stop offset="65%" stop-color="#581c87"/>
+<stop offset="100%" stop-color="#160b30"/>
+</linearGradient>
+
+<linearGradient id="purpleWing" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#c084fc"/>
+<stop offset="50%" stop-color="#6d28d9"/>
+<stop offset="100%" stop-color="#240b46"/>
+</linearGradient>
+
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff2bd"/>
+<stop offset="50%" stop-color="#d4a64e"/>
+<stop offset="100%" stop-color="#80521b"/>
+</linearGradient>
+
+<radialGradient id="eye">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="45%" stop-color="#e9d5ff"/>
+<stop offset="75%" stop-color="#a855f7"/>
+<stop offset="100%" stop-color="#581c87"/>
+</radialGradient>
+
+<radialGradient id="halo">
+<stop offset="0%" stop-color="#9333ea" stop-opacity=".35"/>
+<stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+</radialGradient>
+
+<filter id="eyeGlow">
+<feGaussianBlur stdDeviation="3" result="blur"/>
+<feMerge>
+<feMergeNode in="blur"/>
+<feMergeNode in="SourceGraphic"/>
+</feMerge>
+</filter>
+
+<g id="feather">
+<path d="M0 0 Q20 5 14 35 Q2 26 0 0Z" fill="url(#purpleWing)" stroke="#c084fc" stroke-width=".8"/>
 </g>
+
+<g id="wing">
+<path d="M64 105 Q15 119 27 173 Q35 207 81 225 L91 139Z" fill="url(#purpleWing)" stroke="url(#gold)" stroke-width="2"/>
+<use href="#feather" transform="translate(34 125) rotate(-18) scale(1.2)"/>
+<use href="#feather" transform="translate(50 132) rotate(-12) scale(1.3)"/>
+<use href="#feather" transform="translate(38 157) rotate(-20) scale(1.3)"/>
+<use href="#feather" transform="translate(55 166) rotate(-10) scale(1.3)"/>
+<use href="#feather" transform="translate(53 190) rotate(-20)"/>
+</g>
+
+</defs>
+
+<circle cx="120" cy="130" r="116" fill="url(#halo)"/>
+
+<circle cx="120" cy="130" r="110" fill="none" stroke="#a855f7" stroke-width=".7" opacity=".5"/>
+
+<circle cx="120" cy="130" r="103" fill="none" stroke="#d4a64e" stroke-width=".6" stroke-dasharray="2 9"/>
+
+<path d="M120 5 L126 19 L120 33 L114 19Z" fill="url(#gold)"/>
+
+<path d="M62 107 Q45 159 72 210 Q120 252 168 210 Q195 159 178 107Z" fill="url(#purpleBody)" stroke="url(#gold)" stroke-width="2"/>
+
+<use href="#wing"/>
+<use href="#wing" transform="translate(240 0) scale(-1 1)"/>
+
+<g stroke="#d8b4fe" stroke-width="1" opacity=".75" fill="#581c87">
+<path d="M91 142 Q105 153 120 142 Q115 166 105 171 Q95 165 91 142Z"/>
+<path d="M120 142 Q135 153 149 142 Q145 165 135 171 Q125 166 120 142Z"/>
+<path d="M101 174 Q120 184 139 174 Q132 202 120 207 Q108 202 101 174Z"/>
+<path d="M84 171 Q95 180 103 174 Q101 194 94 198Z"/>
+<path d="M156 171 Q145 180 137 174 Q139 194 146 198Z"/>
+</g>
+
+<path d="M42 31 L79 53 Q120 30 161 53 L198 31 L186 94 Q182 135 120 158 Q58 135 54 94Z" fill="url(#purpleBody)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round"/>
+
+<path d="M48 38 L80 62 L64 75Z" fill="#d8b4fe"/>
+<path d="M192 38 L160 62 L176 75Z" fill="#d8b4fe"/>
+
+<path d="M62 80 Q87 52 120 87 Q153 52 178 80 Q188 112 157 133 L120 151 L83 133 Q52 112 62 80Z" fill="#24103f" stroke="#b983ff" stroke-width="2"/>
+
+<circle cx="88" cy="100" r="25" fill="#130b26" stroke="url(#gold)" stroke-width="2.5"/>
+<circle cx="152" cy="100" r="25" fill="#130b26" stroke="url(#gold)" stroke-width="2.5"/>
+
+<g filter="url(#eyeGlow)">
+<circle cx="88" cy="100" r="15" fill="url(#eye)"/>
+<circle cx="152" cy="100" r="15" fill="url(#eye)"/>
+</g>
+
+<ellipse cx="88" cy="100" rx="5" ry="11" fill="#10051c"/>
+<ellipse cx="152" cy="100" rx="5" ry="11" fill="#10051c"/>
+
+<circle cx="84" cy="94" r="4" fill="#fff"/>
+<circle cx="148" cy="94" r="4" fill="#fff"/>
+
+<path d="M65 73 Q91 65 113 91 L105 77 Q84 59 65 73Z" fill="url(#gold)"/>
+<path d="M175 73 Q149 65 127 91 L135 77 Q156 59 175 73Z" fill="url(#gold)"/>
+
+<path d="M109 119 L131 119 L120 140Z" fill="url(#gold)" stroke="#fff2bd" stroke-width="1"/>
+
+<path d="M120 42 L132 57 L120 74 L108 57Z" fill="#c084fc" stroke="url(#gold)" stroke-width="2"/>
+<path d="M120 42 L120 74 L108 57Z" fill="#e9d5ff" opacity=".65"/>
+
+<g fill="url(#gold)">
+<path d="M88 219 Q79 231 87 235 L95 225 L101 235 L107 220Z"/>
+<path d="M133 220 L139 235 L145 225 L153 235 Q161 231 152 219Z"/>
+</g>
+
+<g fill="#e9d5ff">
+<path d="M21 64 L24 73 L33 76 L24 79 L21 88 L18 79 L9 76 L18 73Z"/>
+<path d="M219 64 L222 73 L231 76 L222 79 L219 88 L216 79 L207 76 L216 73Z"/>
+<path d="M15 194 L18 201 L25 204 L18 207 L15 214 L12 207 L5 204 L12 201Z"/>
+<path d="M225 194 L228 201 L235 204 L228 207 L225 214 L222 207 L215 204 L222 201Z"/>
+</g>
+
+<path d="M120 235 L127 245 L120 255 L113 245Z" fill="url(#gold)"/>
+
 </svg>
 
 <h1>NFT.tg</h1>
+
+<div class="official-label">
+ОФИЦИАЛЬНЫЙ САЙТ СООБЩЕСТВА
+</div>
+
 <h2>Мир коллекционных подарков Telegram</h2>
 <p>Новости, творчество и дружное сообщество.</p>
 
@@ -152,6 +306,7 @@ html{scroll-behavior:auto}
 </div>
 
 <section id="community">
+
 <h2>Наше сообщество</h2>
 
 <div class="grid">
@@ -181,6 +336,7 @@ html{scroll-behavior:auto}
 </article>
 
 </div>
+
 </section>
 
 <section id="news">
@@ -199,12 +355,14 @@ html{scroll-behavior:auto}
 
 <section class="team" id="team">
 <h2>Администрация</h2>
+
 <div class="tile">
 <h3>🦉 SOVA</h3>
 <p>Основатель проекта</p>
 <p>Команда сообщества помогает поддерживать дружелюбное общение.</p>
 <a href="https://t.me/owls_gift">Новости проекта в Telegram</a>
 </div>
+
 </section>
 
 <section class="team">
@@ -215,8 +373,18 @@ html{scroll-behavior:auto}
 </main>
 
 <footer>
-🖤 「𝑺𝑶𝑽𝑨」С теплом и душой.<br>
-© 2026 NFT.tg · Независимое сообщество, не официальный сайт Telegram.
+
+© 2026 NFT.tg — официальный сайт сообщества.
+<br>
+Независимый проект, не связанный с компанией Telegram.
+<br><br>
+
+<a href="https://owlsgift.com/">owlsgift.com</a>
+
+<br><br>
+
+🖤 「𝑺𝑶𝑽𝑨」С теплом и душой.
+
 </footer>
 
 <script>
@@ -414,6 +582,7 @@ return;
 const startTime=performance.now();
 
 function animate(now){
+
 const progress=Math.min((now-startTime)/1200,1);
 const value=Math.round(start+(target-start)*progress);
 element.textContent=value.toLocaleString('ru-RU');
@@ -421,6 +590,7 @@ element.textContent=value.toLocaleString('ru-RU');
 if(progress<1){
 counterFrame=requestAnimationFrame(animate);
 }
+
 }
 
 counterFrame=requestAnimationFrame(animate);
