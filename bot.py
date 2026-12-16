@@ -1,3 +1,4 @@
+
 import os
 import json
 import base64
@@ -5,10 +6,10 @@ import requests
 import telebot
 from telebot import types
 
-TOKEN = os.environ["BOT_TOKEN"]
-ADMIN_ID = int(os.environ["ADMIN_ID"])
-GITHUB_TOKEN = os.environ["GITHUB_TOKEN"]
-REPO = os.environ["GITHUB_REPOSITORY"]
+TOKEN = os.environ["BOT_TOKEN"].strip()
+ADMIN_ID = int(os.environ["ADMIN_ID"].strip())
+GITHUB_TOKEN = os.environ["GITHUB_TOKEN"].strip()
+REPO = os.environ["GITHUB_REPOSITORY"].strip()
 
 bot = telebot.TeleBot(TOKEN, threaded=False)
 
@@ -17,7 +18,8 @@ API = f"https://api.github.com/repos/{REPO}/contents/winners.json"
 
 HEADERS = {
     "Authorization": f"Bearer {GITHUB_TOKEN}",
-    "Accept": "application/vnd.github+json"
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28"
 }
 
 states = {}
@@ -30,14 +32,21 @@ def is_admin(message):
 
 def load_winners():
     r = requests.get(
-        API, headers=HEADERS,
-        params={"ref": "main"}, timeout=20
+        API,
+        headers=HEADERS,
+        params={"ref": "main"},
+        timeout=20
     )
+
+    print(f"GitHub GET: HTTP {r.status_code}", flush=True)
+
     r.raise_for_status()
+
     data = r.json()
     winners = json.loads(
         base64.b64decode(data["content"])
     )
+
     return winners, data["sha"]
 
 def save_winners(winners, sha):
@@ -60,6 +69,9 @@ def save_winners(winners, sha):
         },
         timeout=20
     )
+
+    print(f"GitHub PUT: HTTP {r.status_code}", flush=True)
+
     r.raise_for_status()
 
 def show_menu(message):
@@ -178,8 +190,8 @@ def handler(message):
 
             winners, sha = load_winners()
             winners.append({"name": text})
-            save_winners(winners, sha)
 
+            save_winners(winners, sha)
             states.pop(chat, None)
 
             bot.reply_to(
@@ -212,6 +224,7 @@ def handler(message):
                 return
 
             removed = winners.pop(number)
+
             save_winners(winners, sha)
             states.pop(chat, None)
 
@@ -226,11 +239,60 @@ def handler(message):
                 "Выберите действие в меню."
             )
 
-    except Exception:
+    except requests.HTTPError as e:
+        status = (
+            e.response.status_code
+            if e.response is not None
+            else 0
+        )
+
+        errors = {
+            401: "Недействительный токен GitHub.",
+            403: "Недостаточно разрешений GitHub.",
+            404: "Репозиторий или файл недоступен.",
+            409: "Конфликт обновления файла.",
+            422: "GitHub отклонил данные запроса.",
+            429: "Превышен лимит запросов."
+        }
+
+        reason = errors.get(
+            status,
+            "Неизвестная ошибка GitHub."
+        )
+
+        print(
+            f"GitHub HTTP error: {status}",
+            flush=True
+        )
+
         bot.reply_to(
             message,
-            "❌ Ошибка работы с GitHub. "
-            "Проверьте настройки и повторите попытку."
+            f"❌ Ошибка GitHub: {status}\n\n"
+            f"{reason}"
         )
+
+    except requests.RequestException as e:
+        print(
+            f"Network error: {type(e).__name__}",
+            flush=True
+        )
+
+        bot.reply_to(
+            message,
+            "❌ Ошибка подключения к GitHub."
+        )
+
+    except Exception as e:
+        print(
+            f"Bot error: {type(e).__name__}",
+            flush=True
+        )
+
+        bot.reply_to(
+            message,
+            f"❌ Ошибка: {type(e).__name__}"
+        )
+
+print("NFT.tg Admin Bot started", flush=True)
 
 bot.infinity_polling()
