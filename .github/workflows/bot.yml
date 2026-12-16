@@ -6,6 +6,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: telegram-bot-test
+  cancel-in-progress: true
+
 jobs:
   bot:
     runs-on: ubuntu-latest
@@ -25,4 +29,5 @@ jobs:
       - name: Start Telegram Bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_IDS: ${{ secrets.ADMIN_IDS }}
         run: python bot.py
