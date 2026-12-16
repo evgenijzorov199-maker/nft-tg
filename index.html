@@ -4,341 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NFT.tg | Сообщество</title>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;background:#0b0b0e;color:#f6f1e7;font:16px/1.6 system-ui,sans-serif}
 header,main,footer{position:relative;z-index:1}
-
-header{
-position:sticky;
-top:0;
-z-index:100;
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px max(20px,calc((100% - 1000px)/2));
-border-bottom:1px solid #59462a;
-background:#0b0b0ef5;
-backdrop-filter:blur(15px);
-}
-
-.brand{
-color:#efcc83;
-font-size:24px;
-font-weight:800;
-text-decoration:none;
-}
-
-.menu-button{
-width:48px;
-height:48px;
-border:1px solid #d9b46d;
-border-radius:12px;
-background:#191510;
-color:#efcc83;
-font-size:27px;
-cursor:pointer;
-}
-
-.menu-overlay{
-position:fixed;
-inset:0;
-background:#000a;
-z-index:200;
-opacity:0;
-visibility:hidden;
-transition:.3s;
-}
-
-.menu-overlay.active{
-opacity:1;
-visibility:visible;
-}
-
-.side-menu{
-position:fixed;
-top:0;
-right:0;
-width:min(340px,88vw);
-height:100dvh;
-padding:25px;
-background:linear-gradient(145deg,#211b13,#101014);
-border-left:1px solid #d9b46d;
-z-index:201;
-transform:translateX(100%);
-visibility:hidden;
-transition:transform .3s,visibility .3s;
-overflow-y:auto;
-box-shadow:-10px 0 50px #0008;
-}
-
-.side-menu.active{
-transform:translateX(0);
-visibility:visible;
-}
-
-.menu-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-}
-
-.menu-title{
-font-size:28px;
-font-weight:800;
-color:#efcc83;
-}
-
-.menu-close{
-background:transparent;
-color:#efcc83;
-border:1px solid #59462a;
-border-radius:10px;
-width:42px;
-height:42px;
-font-size:26px;
-cursor:pointer;
-}
-
-.menu-links{
-display:grid;
-gap:10px;
-}
-
-.menu-links a{
-display:block;
-padding:15px;
-border:1px solid #59462a;
-border-radius:12px;
-background:#171419;
-color:#efcc83;
-text-decoration:none;
-font-weight:600;
-transition:.2s;
-}
-
-.menu-links a:hover{
-background:#d9b46d;
-color:#17120b;
-}
-
-.menu-footer{
-margin-top:35px;
-padding-top:20px;
-border-top:1px solid #59462a;
-text-align:center;
-color:#c6a76e;
-font-size:13px;
-}
-
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:15px max(20px,calc((100% - 1000px)/2));border-bottom:1px solid #59462a;background:#0b0b0ef5;backdrop-filter:blur(15px)}
+.brand{color:#efcc83;font-size:24px;font-weight:800;text-decoration:none}
+.menu-button{width:48px;height:48px;border:1px solid #d9b46d;border-radius:12px;background:#191510;color:#efcc83;font-size:27px;cursor:pointer}
+.menu-overlay{position:fixed;inset:0;background:#000a;z-index:200;opacity:0;visibility:hidden;transition:.3s}
+.menu-overlay.active{opacity:1;visibility:visible}
+.side-menu{position:fixed;top:0;right:0;width:min(340px,88vw);height:100dvh;padding:25px;background:linear-gradient(145deg,#211b13,#101014);border-left:1px solid #d9b46d;z-index:201;transform:translateX(100%);visibility:hidden;transition:.3s;overflow-y:auto;box-shadow:-10px 0 50px #0008}
+.side-menu.active{transform:translateX(0);visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.menu-title{font-size:28px;font-weight:800;color:#efcc83}
+.menu-close{background:transparent;color:#efcc83;border:1px solid #59462a;border-radius:10px;width:42px;height:42px;font-size:26px;cursor:pointer}
+.menu-links{display:grid;gap:10px}
+.menu-links a{display:block;padding:15px;border:1px solid #59462a;border-radius:12px;background:#171419;color:#efcc83;text-decoration:none;font-weight:600}
+.menu-links a:hover{background:#d9b46d;color:#17120b}
+.menu-footer{margin-top:35px;padding-top:20px;border-top:1px solid #59462a;text-align:center;color:#c6a76e;font-size:13px}
 a{color:#ebca85}
 main{max-width:1000px;margin:auto;padding:20px}
-
-.hero{
-text-align:center;
-padding:60px 0 40px;
-background:radial-gradient(ellipse at center,#8a602528,transparent 70%);
-}
-
-h1{
-font-size:clamp(52px,12vw,100px);
-line-height:1;
-margin:18px 0;
-color:#efcc83;
-letter-spacing:-4px;
-}
-
-h2{
-color:#efcc83;
-font-size:clamp(22px,5vw,32px);
-}
-
+.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at center,#8a602528,transparent 70%)}
+h1{font-size:clamp(52px,12vw,100px);line-height:1;margin:18px 0;color:#efcc83;letter-spacing:-4px}
+h2{color:#efcc83;font-size:clamp(22px,5vw,32px)}
 p{color:#c8c2b8}
-
-.owl{
-width:130px;
-margin:auto;
-filter:drop-shadow(0 0 22px #c9974355);
-}
-
-.buttons{
-display:flex;
-flex-wrap:wrap;
-justify-content:center;
-gap:12px;
-margin:28px 0;
-}
-
-.btn{
-display:inline-block;
-padding:14px 24px;
-border:1px solid #d9b46d;
-border-radius:12px;
-text-decoration:none;
-font-weight:700;
-background:linear-gradient(120deg,#f5d998,#bc8a3b);
-color:#17120b;
-}
-
-.btn.alt{
-background:#171419;
-color:#efcc83;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:14px;
-}
-
-.tile{
-border:1px solid #59462a;
-background:#151418e8;
-border-radius:18px;
-padding:20px;
-overflow-wrap:anywhere;
-}
-
+.owl{width:130px;margin:auto;filter:drop-shadow(0 0 22px #c9974355)}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0}
+.btn{display:inline-block;padding:14px 24px;border:1px solid #d9b46d;border-radius:12px;text-decoration:none;font-weight:700;background:linear-gradient(120deg,#f5d998,#bc8a3b);color:#17120b}
+.btn.alt{background:#171419;color:#efcc83}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:1px solid #59462a;background:#151418e8;border-radius:18px;padding:20px;overflow-wrap:anywhere}
 .tile h3{color:#efcc83;margin:8px 0}
 .tile p{margin:0}
 .symbol{font-size:28px}
 section{margin:45px 0}
 .team{text-align:center}
 .team .tile{max-width:550px;margin:auto}
-
-footer{
-text-align:center;
-border-top:1px solid #59462a;
-padding:30px 15px;
-color:#c6a76e;
-}
-
-.spark{
-position:fixed;
-width:3px;
-height:3px;
-border-radius:50%;
-background:#edc36f;
-box-shadow:0 0 8px #edc36f;
-pointer-events:none;
-animation:drift linear infinite;
-opacity:.4;
-}
-
+footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e}
+.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#edc36f;box-shadow:0 0 8px #edc36f;pointer-events:none;animation:drift linear infinite;opacity:.4}
 @keyframes drift{
 from{transform:translateY(105vh);opacity:0}
 30%{opacity:.65}
 to{transform:translateY(-10vh);opacity:0}
 }
-
 @media(prefers-reduced-motion:reduce){
 .spark{display:none}
 html{scroll-behavior:auto}
 .side-menu,.menu-overlay{transition:none}
 }
-
 @media(max-width:480px){
 .grid{grid-template-columns:1fr}
 .btn{width:100%}
 }
-
 .news-list{display:grid;gap:20px}
-
-.news-card{
-padding:20px;
-background:linear-gradient(145deg,#1c191a,#121215);
-border:1px solid #59462a;
-border-radius:18px;
-overflow-wrap:anywhere;
-overflow:hidden;
-}
-
+.news-card{padding:20px;background:linear-gradient(145deg,#1c191a,#121215);border:1px solid #59462a;border-radius:18px;overflow-wrap:anywhere;overflow:hidden}
 .news-card p{white-space:pre-wrap}
-
-.news-label{
-color:#efcc83;
-font-size:13px;
-letter-spacing:2px;
-font-weight:700;
-}
-
+.news-label{color:#efcc83;font-size:13px;letter-spacing:2px;font-weight:700}
 .news-status{font-size:13px;color:#b4aa96}
-
-.news-date{
-font-size:12px;
-color:#aaa092;
-margin-top:5px;
-}
-
-.news-media{
-display:grid;
-gap:12px;
-margin:15px 0;
-}
-
-.news-media img,
-.news-media video{
-display:block;
-width:100%;
-max-height:550px;
-object-fit:contain;
-border-radius:12px;
-background:#080808;
-border:1px solid #59462a;
-}
-
-.news-link{
-display:block;
-padding:12px;
-margin-top:16px;
-text-align:center;
-border:1px solid #d9b46d;
-border-radius:10px;
-color:#efcc83;
-text-decoration:none;
-font-weight:700;
-}
-
-.news-link:hover{
-background:#d9b46d;
-color:#17120b;
-}
-
-.subscriber-box{
-max-width:420px;
-margin:30px auto;
-padding:28px;
-text-align:center;
-border:1px solid #d9b46d;
-border-radius:22px;
-background:linear-gradient(145deg,#211b13,#111114);
-box-shadow:0 0 30px #c9974320;
-}
-
+.news-date{font-size:12px;color:#aaa092;margin-top:5px}
+.news-media{display:grid;gap:12px;margin:15px 0}
+.news-media img,.news-media video{display:block;width:100%;max-height:550px;object-fit:contain;border-radius:12px;background:#080808;border:1px solid #59462a}
+.news-link{display:block;padding:12px;margin-top:16px;text-align:center;border:1px solid #d9b46d;border-radius:10px;color:#efcc83;text-decoration:none;font-weight:700}
+.news-link:hover{background:#d9b46d;color:#17120b}
+.subscriber-box{max-width:420px;margin:30px auto;padding:28px;text-align:center;border:1px solid #d9b46d;border-radius:22px;background:linear-gradient(145deg,#211b13,#111114);box-shadow:0 0 30px #c9974320}
 .subscriber-icon{font-size:36px}
-
-.subscriber-count{
-font-size:64px;
-font-weight:800;
-line-height:1.3;
-color:#efcc83;
-text-shadow:0 0 25px #c9974355;
-}
-
-.subscriber-label{
-color:#efcc83;
-letter-spacing:2px;
-font-size:14px;
-}
-
-.subscriber-status{
-color:#b4aa96;
-font-size:12px;
-margin-top:12px;
-}
+.subscriber-count{font-size:64px;font-weight:800;line-height:1.3;color:#efcc83;text-shadow:0 0 25px #c9974355}
+.subscriber-label{color:#efcc83;letter-spacing:2px;font-size:14px}
+.subscriber-status{color:#b4aa96;font-size:12px;margin-top:12px}
+.winner-card{text-align:center;padding:30px 20px;border:1px solid #d9b46d;border-radius:22px;background:linear-gradient(145deg,#292015,#121216);box-shadow:0 0 25px #c9974318;overflow-wrap:anywhere}
+.winner-icon{font-size:55px;filter:drop-shadow(0 0 15px #d9b46d55)}
+.winner-name{color:#efcc83;font-size:22px;font-weight:800;margin:12px 0}
+.winner-label{font-size:12px;letter-spacing:2px;color:#c6a76e}
 </style>
 </head>
 
@@ -348,39 +85,26 @@ margin-top:12px;
 
 <header>
 <a class="brand" href="#home">♛ NFT.tg</a>
-
-<button class="menu-button"
-id="menu-button"
-aria-label="Открыть меню"
-aria-expanded="false"
-aria-controls="side-menu">☰</button>
+<button class="menu-button" id="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="side-menu">☰</button>
 </header>
 
 <div class="menu-overlay" id="menu-overlay"></div>
 
 <nav class="side-menu" id="side-menu" aria-label="Навигация" inert>
-
 <div class="menu-top">
 <div class="menu-title">♛ NFT.tg</div>
 <button class="menu-close" id="menu-close" aria-label="Закрыть меню">×</button>
 </div>
 
 <div class="menu-links">
-
 <a href="#home">🏠 Главная</a>
-
 <a href="#subscribers">👥 Подписчики</a>
-
 <a href="#community">🎁 Наше сообщество</a>
-
 <a href="#news">📰 Новости</a>
-
+<a href="#winners">🏆 Победители</a>
 <a href="#team">🛡️ Администрация</a>
-
 <a href="https://t.me/owls_gift">✈️ Telegram-канал</a>
-
 <a href="https://t.me/+i1W0RE5fsuFhZjVi">💬 Чат общения</a>
-
 </div>
 
 <div class="menu-footer">
@@ -390,7 +114,6 @@ aria-controls="side-menu">☰</button>
 <br>
 С теплом и душой.
 </div>
-
 </nav>
 
 <main>
@@ -414,32 +137,21 @@ aria-controls="side-menu">☰</button>
 <p>Новости, творчество и дружное сообщество.</p>
 
 <div class="buttons">
-
 <a class="btn" href="https://t.me/owls_gift">Telegram-канал</a>
-
 <a class="btn alt" href="https://t.me/+i1W0RE5fsuFhZjVi">Чат общения</a>
-
 </div>
 
 <div class="subscriber-box" id="subscribers">
-
 <div class="subscriber-icon">👥</div>
-
 <div class="subscriber-label">НАШЕ СООБЩЕСТВО</div>
-
 <div class="subscriber-count" id="subscriber-count">—</div>
-
 <div class="subscriber-label">ПОДПИСЧИКОВ TELEGRAM</div>
-
-<div class="subscriber-status" id="subscriber-status">
-Загрузка статистики...
+<div class="subscriber-status" id="subscriber-status">Загрузка статистики...</div>
 </div>
 
-</div>
 </div>
 
 <section id="community">
-
 <h2>Наше сообщество</h2>
 
 <div class="grid">
@@ -472,40 +184,32 @@ aria-controls="side-menu">☰</button>
 </section>
 
 <section id="news">
-
 <h2>📰 Новости сообщества</h2>
-
 <p>Последние публикации NFT.tg</p>
-
 <p class="news-status" id="news-status">Загрузка новостей...</p>
-
 <div class="news-list" id="news-list"></div>
+</section>
 
+<section id="winners">
+<h2>🏆 Победители конкурсов</h2>
+<p>Поздравляем победителей нашего сообщества!</p>
+<div class="grid" id="winners-list"></div>
+<p class="news-status" id="winners-status">Загрузка победителей...</p>
 </section>
 
 <section class="team" id="team">
-
 <h2>Администрация</h2>
-
 <div class="tile">
-
 <h3>🦉 SOVA</h3>
-
 <p>Основатель проекта</p>
-
 <p>Команда сообщества помогает поддерживать дружелюбное общение.</p>
-
 <a href="https://t.me/owls_gift">Новости проекта в Telegram</a>
-
 </div>
 </section>
 
 <section class="team">
-
 <h2>Присоединяйтесь к сообществу</h2>
-
 <a class="btn" href="https://t.me/owls_gift">Открыть канал</a>
-
 </section>
 
 </main>
@@ -568,7 +272,7 @@ root.appendChild(s);
 function safeUrl(value){
 try{
 const url=new URL(value);
-return url.protocol==='https:' ? url.href : null;
+return url.protocol==='https:'?url.href:null;
 }catch{
 return null;
 }
@@ -585,18 +289,13 @@ const status=document.getElementById('news-status');
 
 try{
 
-const response=await fetch(
-base+'news.json',
-{cache:'no-store'}
-);
+const response=await fetch(base+'news.json',{cache:'no-store'});
 
-if(!response.ok)throw new Error('Loading error');
+if(!response.ok)throw new Error();
 
 const posts=await response.json();
 
-if(!Array.isArray(posts)){
-throw new Error('Invalid data');
-}
+if(!Array.isArray(posts))throw new Error();
 
 const snapshot=JSON.stringify(posts);
 
@@ -617,13 +316,10 @@ card.className='news-card';
 const label=document.createElement('div');
 label.className='news-label';
 label.textContent='♛ NFT.tg';
-
 card.appendChild(label);
 
 if(post.date){
-
 const parsedDate=new Date(post.date);
-
 if(!isNaN(parsedDate.getTime())){
 const date=document.createElement('div');
 date.className='news-date';
@@ -636,92 +332,65 @@ const media=document.createElement('div');
 media.className='news-media';
 
 if(Array.isArray(post.photos)){
-
 post.photos.forEach(src=>{
-
 const url=safeUrl(src);
 if(!url)return;
-
 const img=document.createElement('img');
-
 img.src=url;
 img.alt='Фото публикации NFT.tg';
 img.loading='lazy';
 img.onerror=()=>img.remove();
-
 media.appendChild(img);
-
 });
-
 }
 
 if(Array.isArray(post.videos)){
-
 post.videos.forEach(src=>{
-
 const url=safeUrl(src);
 if(!url)return;
-
 const video=document.createElement('video');
-
 video.src=url;
 video.controls=true;
 video.playsInline=true;
 video.preload='none';
 video.onerror=()=>video.remove();
-
 media.appendChild(video);
-
 });
-
 }
 
-if(media.children.length){
-card.appendChild(media);
-}
+if(media.children.length)card.appendChild(media);
 
 if(post.text){
-
 const text=document.createElement('p');
 text.textContent=post.text;
 card.appendChild(text);
-
 }
 
 const postUrl=safeUrl(post.url);
 
 if(postUrl && new URL(postUrl).hostname==='t.me'){
-
 const link=document.createElement('a');
-
 link.className='news-link';
 link.href=postUrl;
 link.target='_blank';
 link.rel='noopener noreferrer';
 link.textContent='✦ Открыть публикацию в Telegram';
-
 card.appendChild(link);
-
 }
 
 fragment.appendChild(card);
 
 });
 
-if(!fragment.children.length){
-throw new Error('No news');
-}
+if(!fragment.children.length)throw new Error();
 
 list.replaceChildren(fragment);
-
 previousNews=snapshot;
 
 status.textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');
 
 }catch(error){
-
 status.textContent='Не удалось обновить новости. Попробуем снова автоматически.';
-
 }
 
 }
@@ -732,7 +401,7 @@ let counterFrame;
 function animateSubscribers(target){
 
 const element=document.getElementById('subscriber-count');
-const start=currentSubscribers ?? 0;
+const start=currentSubscribers??0;
 currentSubscribers=target;
 
 cancelAnimationFrame(counterFrame);
@@ -745,17 +414,13 @@ return;
 const startTime=performance.now();
 
 function animate(now){
-
 const progress=Math.min((now-startTime)/1200,1);
-
 const value=Math.round(start+(target-start)*progress);
-
 element.textContent=value.toLocaleString('ru-RU');
 
 if(progress<1){
 counterFrame=requestAnimationFrame(animate);
 }
-
 }
 
 counterFrame=requestAnimationFrame(animate);
@@ -768,49 +433,96 @@ const status=document.getElementById('subscriber-status');
 
 try{
 
-const response=await fetch(
-base+'stats.json',
-{cache:'no-store'}
-);
+const response=await fetch(base+'stats.json',{cache:'no-store'});
 
-if(!response.ok)throw new Error('Loading error');
+if(!response.ok)throw new Error();
 
 const data=await response.json();
-
-const raw=data.subscribers ?? data['подписчики'];
-
+const raw=data.subscribers??data['подписчики'];
 const count=Number(raw);
 
-if(raw==null || String(raw).trim()==='' ||
-!Number.isSafeInteger(count) || count<0){
-throw new Error('Invalid count');
+if(raw==null || String(raw).trim()==='' || !Number.isSafeInteger(count) || count<0){
+throw new Error();
 }
 
 if(currentSubscribers!==count){
 animateSubscribers(count);
 }
 
-const updated=new Date(
-data.updated ?? data.updated_at ?? data['обновлено']
-);
+const updated=new Date(data.updated??data.updated_at??data['обновлено']);
 
 status.textContent=!isNaN(updated.getTime())
 ?'● Обновлено: '+updated.toLocaleString('ru-RU')
 :'● Статистика загружена';
 
 }catch(error){
-
 status.textContent='Не удалось обновить статистику';
+}
 
+}
+
+async function loadWinners(){
+
+const list=document.getElementById('winners-list');
+const status=document.getElementById('winners-status');
+
+try{
+
+const response=await fetch(base+'winners.json',{cache:'no-store'});
+
+if(!response.ok)throw new Error();
+
+const winners=await response.json();
+
+if(!Array.isArray(winners))throw new Error();
+
+const fragment=document.createDocumentFragment();
+
+winners.forEach(winner=>{
+
+if(!winner || typeof winner.name!=='string' || !winner.name.trim())return;
+
+const card=document.createElement('article');
+card.className='winner-card';
+
+const icon=document.createElement('div');
+icon.className='winner-icon';
+icon.textContent='🏆';
+
+const name=document.createElement('div');
+name.className='winner-name';
+name.textContent=winner.name;
+
+const label=document.createElement('div');
+label.className='winner-label';
+label.textContent='ПОБЕДИТЕЛЬ NFT.tg';
+
+card.append(icon,name,label);
+fragment.appendChild(card);
+
+});
+
+const count=fragment.children.length;
+
+list.replaceChildren(fragment);
+
+status.textContent=count
+?'Всего победителей: '+count
+:'Пока нет победителей';
+
+}catch(error){
+status.textContent='Не удалось загрузить победителей';
 }
 
 }
 
 loadNews();
 loadSubscribers();
+loadWinners();
 
 setInterval(loadNews,300000);
 setInterval(loadSubscribers,300000);
+setInterval(loadWinners,30000);
 
 </script>
 
