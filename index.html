@@ -1,11 +1,9 @@
-
 <!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NFT.tg | Официальный сайт сообщества</title>
-
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -24,7 +22,7 @@ header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-betw
 .menu-links{display:grid;gap:10px}
 .menu-links a{display:block;padding:15px;border:1px solid #59462a;border-radius:12px;background:#171419;color:#efcc83;text-decoration:none;font-weight:600}
 .menu-links a:hover{background:#d9b46d;color:#17120b}
-.menu-footer{margin-top:35px;padding-top:20px;border-top:1px solid #59462a;text-align:center;color:#c6a76e;font-size:13px}
+.menu-footer{margin-top:35px;padding-top:25px;border-top:1px solid #59462a;text-align:center;color:#c6a76e;font-size:13px}
 a{color:#ebca85}
 main{max-width:1000px;margin:auto;padding:20px}
 .hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at center,#7135b52b,transparent 70%)}
@@ -104,8 +102,6 @@ to{transform:translateY(-10vh);opacity:0}
 .winner-icon{font-size:55px;filter:drop-shadow(0 0 15px #d9b46d55)}
 .winner-name{color:#efcc83;font-size:22px;font-weight:800;margin:12px 0}
 .winner-label{font-size:12px;letter-spacing:2px;color:#c6a76e}
-
-/* НОВАЯ КАРТОЧКА ВЛАДЕЛЬЦА */
 
 .owner-card{
 position:relative;
@@ -224,6 +220,33 @@ from{opacity:.2;transform:scale(.7)}
 to{opacity:1;transform:scale(1.2)}
 }
 
+/* ОБНОВЛЁННОЕ БОКОВОЕ МЕНЮ */
+
+.menu-footer .owner-medallion{
+width:120px;
+margin:0 auto 20px;
+}
+
+.menu-footer .owner-medallion .owl{
+width:95px;
+}
+
+.menu-footer .owner-name{
+font-size:19px;
+}
+
+.menu-community{
+color:#efcc83;
+font-size:15px;
+letter-spacing:2px;
+font-weight:800;
+}
+
+.menu-signature{
+color:#d8b4fe;
+margin-top:12px;
+}
+
 @media(prefers-reduced-motion:reduce){
 .spark{display:none}
 .owl,.owner-name,.owner-star{animation:none}
@@ -267,12 +290,34 @@ html{scroll-behavior:auto}
 <a href="https://t.me/+i1W0RE5fsuFhZjVi">💬 Чат общения</a>
 </div>
 
+<!-- НОВАЯ СОВА В БОКОВОМ МЕНЮ -->
+
 <div class="menu-footer">
-🦉 NFT.tg COMMUNITY
-<br><br>
-🖤 「𝑺𝑶𝑽𝑨」
-<br>
+
+<div class="owner-medallion">
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова NFT.tg">
+<use href="#nftOwlArt"/>
+</svg>
+</div>
+
+<div class="menu-community">
+✦ NFT.tg COMMUNITY ✦
+</div>
+
+<div class="owner-divider"></div>
+
+<div class="owner-name">
+꧁༺𝓕𝓸𝓵𝓵𝓸𝔀 𝓙𝓮𝓼𝓾𝓼.༻꧂
+</div>
+
+<div class="owner-rank">
+✦ FOUNDER &amp; OWNER ✦
+</div>
+
+<div class="menu-signature">
 С теплом и душой.
+</div>
+
 </div>
 
 </nav>
@@ -479,8 +524,6 @@ html{scroll-behavior:auto}
 <div class="grid" id="winners-list"></div>
 <p class="news-status" id="winners-status">Загрузка победителей...</p>
 </section>
-
-<!-- НОВАЯ АДМИНИСТРАЦИЯ -->
 
 <section class="team" id="team">
 
