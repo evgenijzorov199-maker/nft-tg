@@ -13,7 +13,7 @@ REPO = os.environ["GITHUB_REPOSITORY"].strip()
 
 bot = telebot.TeleBot(TOKEN, threaded=False)
 
-SITE = "https://evgenijzorov199-maker.github.io/nft-tg/"
+SITE = "https://owlsgift.com/"
 API = f"https://api.github.com/repos/{REPO}/contents/winners.json"
 
 HEADERS = {
