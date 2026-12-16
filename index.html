@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NFT.tg | Официальный сайт сообщества</title>
+
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -77,21 +78,13 @@ section{margin:45px 0}
 .team .tile{max-width:550px;margin:auto}
 footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e;font-size:13px}
 .spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#edc36f;box-shadow:0 0 8px #edc36f;pointer-events:none;animation:drift linear infinite;opacity:.4}
+
 @keyframes drift{
 from{transform:translateY(105vh);opacity:0}
 30%{opacity:.65}
 to{transform:translateY(-10vh);opacity:0}
 }
-@media(prefers-reduced-motion:reduce){
-.spark{display:none}
-.owl{animation:none}
-html{scroll-behavior:auto}
-.side-menu,.menu-overlay{transition:none}
-}
-@media(max-width:480px){
-.grid{grid-template-columns:1fr}
-.btn{width:100%}
-}
+
 .news-list{display:grid;gap:20px}
 .news-card{padding:20px;background:linear-gradient(145deg,#1c191a,#121215);border:1px solid #59462a;border-radius:18px;overflow-wrap:anywhere;overflow:hidden}
 .news-card p{white-space:pre-wrap}
@@ -111,6 +104,137 @@ html{scroll-behavior:auto}
 .winner-icon{font-size:55px;filter:drop-shadow(0 0 15px #d9b46d55)}
 .winner-name{color:#efcc83;font-size:22px;font-weight:800;margin:12px 0}
 .winner-label{font-size:12px;letter-spacing:2px;color:#c6a76e}
+
+/* НОВАЯ КАРТОЧКА ВЛАДЕЛЬЦА */
+
+.owner-card{
+position:relative;
+max-width:550px;
+margin:25px auto;
+padding:35px 18px;
+overflow:hidden;
+border:1px solid #b981ff;
+border-radius:28px;
+background:radial-gradient(ellipse at top,#42205c,#181020 55%,#100d16);
+box-shadow:0 0 35px #9333ea40;
+}
+
+.owner-medallion{
+width:190px;
+max-width:100%;
+aspect-ratio:1;
+margin:0 auto 25px;
+border:2px solid #efcc83;
+border-radius:50%;
+background:radial-gradient(circle,#7133ac,#170d24 75%);
+box-shadow:0 0 30px #a855f780,inset 0 0 25px #a855f750;
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+}
+
+.owner-medallion:before{
+content:"";
+position:absolute;
+inset:7px;
+border:1px dashed #d8b4fe;
+border-radius:50%;
+pointer-events:none;
+}
+
+.owner-medallion .owl{
+width:150px;
+max-width:90%;
+}
+
+.owner-rank{
+color:#efcc83;
+font-size:11px;
+font-weight:800;
+letter-spacing:3px;
+margin:15px 0;
+}
+
+.owner-name{
+font-size:clamp(19px,5vw,28px);
+font-weight:800;
+overflow-wrap:anywhere;
+color:#e9d5ff;
+}
+
+@supports(background-clip:text) or (-webkit-background-clip:text){
+.owner-name{
+background:linear-gradient(90deg,#c084fc,#fff1bd,#e9d5ff,#c084fc);
+background-size:300%;
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+animation:ownerShine 5s linear infinite;
+}
+}
+
+@keyframes ownerShine{
+from{background-position:0%}
+to{background-position:300%}
+}
+
+.owner-role{
+color:#efcc83;
+font-size:15px;
+margin:15px 0;
+}
+
+.owner-divider{
+height:1px;
+background:linear-gradient(90deg,transparent,#b981ff,#d9b46d,transparent);
+margin:25px 0;
+}
+
+.owner-quote{
+color:#d8b4fe;
+font-style:italic;
+}
+
+.owner-badge{
+display:block;
+padding:14px;
+margin-top:25px;
+border:1px solid #b981ff;
+border-radius:12px;
+background:#9333ea15;
+color:#e9d5ff;
+font-weight:700;
+text-decoration:none;
+}
+
+.owner-badge:hover{
+background:#9333ea40;
+}
+
+.owner-star{
+position:absolute;
+color:#efcc83;
+pointer-events:none;
+animation:ownerTwinkle 3s infinite alternate;
+}
+
+@keyframes ownerTwinkle{
+from{opacity:.2;transform:scale(.7)}
+to{opacity:1;transform:scale(1.2)}
+}
+
+@media(prefers-reduced-motion:reduce){
+.spark{display:none}
+.owl,.owner-name,.owner-star{animation:none}
+html{scroll-behavior:auto}
+.side-menu,.menu-overlay{transition:none}
+}
+
+@media(max-width:480px){
+.grid{grid-template-columns:1fr}
+.btn{width:100%}
+}
 </style>
 </head>
 
@@ -213,12 +337,10 @@ html{scroll-behavior:auto}
 <use href="#feather" transform="translate(53 190) rotate(-20)"/>
 </g>
 
-</defs>
+<g id="nftOwlArt">
 
 <circle cx="120" cy="130" r="116" fill="url(#halo)"/>
-
 <circle cx="120" cy="130" r="110" fill="none" stroke="#a855f7" stroke-width=".7" opacity=".5"/>
-
 <circle cx="120" cy="130" r="103" fill="none" stroke="#d4a64e" stroke-width=".6" stroke-dasharray="2 9"/>
 
 <path d="M120 5 L126 19 L120 33 L114 19Z" fill="url(#gold)"/>
@@ -278,6 +400,11 @@ html{scroll-behavior:auto}
 </g>
 
 <path d="M120 235 L127 245 L120 255 L113 245Z" fill="url(#gold)"/>
+
+</g>
+</defs>
+
+<use href="#nftOwlArt"/>
 
 </svg>
 
@@ -353,14 +480,59 @@ html{scroll-behavior:auto}
 <p class="news-status" id="winners-status">Загрузка победителей...</p>
 </section>
 
+<!-- НОВАЯ АДМИНИСТРАЦИЯ -->
+
 <section class="team" id="team">
+
 <h2>Администрация</h2>
 
-<div class="tile">
-<h3>🦉 SOVA</h3>
-<p>Основатель проекта</p>
-<p>Команда сообщества помогает поддерживать дружелюбное общение.</p>
-<a href="https://t.me/owls_gift">Новости проекта в Telegram</a>
+<div class="owner-card">
+
+<span class="owner-star" aria-hidden="true" style="top:8%;left:10%">✦</span>
+<span class="owner-star" aria-hidden="true" style="top:15%;right:10%;animation-delay:1s">✧</span>
+<span class="owner-star" aria-hidden="true" style="top:40%;left:6%;animation-delay:2s">✧</span>
+<span class="owner-star" aria-hidden="true" style="top:45%;right:7%">✦</span>
+<span class="owner-star" aria-hidden="true" style="bottom:15%;left:8%">✦</span>
+<span class="owner-star" aria-hidden="true" style="bottom:8%;right:10%;animation-delay:1s">✧</span>
+
+<div class="owner-medallion">
+
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова владельца">
+<use href="#nftOwlArt"/>
+</svg>
+
+</div>
+
+<div class="owner-rank">
+✦ FOUNDER &amp; OWNER ✦
+</div>
+
+<div class="owner-name">
+꧁༺𝓕𝓸𝓵𝓵𝓸𝔀 𝓙𝓮𝓼𝓾𝓼.༻꧂
+</div>
+
+<div class="owner-role">
+Владелец и основатель NFT.tg
+</div>
+
+<div class="owner-divider"></div>
+
+<p class="owner-quote">
+Создаём сообщество с теплом и душой.
+</p>
+
+<p>
+Команда сообщества помогает поддерживать дружелюбное общение.
+</p>
+
+<p>
+🖤 「𝑺𝑶𝑽𝑨」
+</p>
+
+<a class="owner-badge" href="https://t.me/owls_gift">
+♛ Сообщество NFT.tg
+</a>
+
 </div>
 
 </section>
