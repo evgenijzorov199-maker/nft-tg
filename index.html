@@ -1,84 +1,540 @@
-let currentSubscribers = null;
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFT.tg | Официальный сайт сообщества</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:#0b0b0e;color:#f6f1e7;font:16px/1.6 system-ui,sans-serif}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:15px max(20px,calc((100% - 1000px)/2));border-bottom:1px solid #59462a;background:#0b0b0ef5;backdrop-filter:blur(15px)}
+.brand{color:#efcc83;font-size:24px;font-weight:800;text-decoration:none}
+.menu-button{width:48px;height:48px;border:1px solid #d9b46d;border-radius:12px;background:#191510;color:#efcc83;font-size:27px;cursor:pointer}
+.menu-overlay{position:fixed;inset:0;background:#000a;z-index:200;opacity:0;visibility:hidden;transition:.3s}
+.menu-overlay.active{opacity:1;visibility:visible}
+.side-menu{position:fixed;top:0;right:0;width:min(340px,88vw);height:100dvh;padding:25px;background:linear-gradient(145deg,#211b13,#101014);border-left:1px solid #d9b46d;z-index:201;transform:translateX(100%);visibility:hidden;transition:.3s;overflow-y:auto;box-shadow:-10px 0 50px #0008}
+.side-menu.active{transform:translateX(0);visibility:visible}
+.menu-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.menu-title{font-size:28px;font-weight:800;color:#efcc83}
+.menu-close{background:transparent;color:#efcc83;border:1px solid #59462a;border-radius:10px;width:42px;height:42px;font-size:26px;cursor:pointer}
+.menu-links{display:grid;gap:10px}
+.menu-links a{display:block;padding:15px;border:1px solid #59462a;border-radius:12px;background:#171419;color:#efcc83;text-decoration:none;font-weight:600}
+.menu-links a:hover{background:#d9b46d;color:#17120b}
+.menu-footer{margin-top:35px;padding-top:25px;border-top:1px solid #59462a;text-align:center;color:#c6a76e;font-size:13px}
+a{color:#ebca85}
+main{max-width:1000px;margin:auto;padding:20px}
+.hero{text-align:center;padding:60px 0 40px;background:radial-gradient(ellipse at center,#7135b52b,transparent 70%)}
+h1{font-size:clamp(52px,12vw,100px);line-height:1;margin:18px 0;color:#efcc83;letter-spacing:-4px}
+h2{color:#efcc83;font-size:clamp(22px,5vw,32px)}
+p{color:#c8c2b8}
+.owl{display:block;width:210px;max-width:80%;margin:auto;animation:owlFloat 4s ease-in-out infinite;filter:drop-shadow(0 0 24px #a855f788)}
+@keyframes owlFloat{
+0%,100%{transform:translateY(0);filter:drop-shadow(0 0 18px #9333ea88)}
+50%{transform:translateY(-8px);filter:drop-shadow(0 0 35px #c084fcbb)}
+}
+.official-label{color:#d8b4fe;font-size:12px;letter-spacing:2px;font-weight:800;border:1px solid #9333ea;border-radius:30px;display:inline-block;padding:9px 16px;background:#9333ea18;box-shadow:0 0 20px #9333ea25}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:28px 0}
+.btn{display:inline-block;padding:14px 24px;border:1px solid #d9b46d;border-radius:12px;text-decoration:none;font-weight:700;background:linear-gradient(120deg,#f5d998,#bc8a3b);color:#17120b}
+.btn.alt{background:#171419;color:#efcc83}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:1px solid #59462a;background:#151418e8;border-radius:18px;padding:20px;overflow-wrap:anywhere}
+.tile h3{color:#efcc83;margin:8px 0}
+.tile p{margin:0}
+.symbol{font-size:28px}
+section{margin:45px 0}
+.team{text-align:center}
+.team .tile{max-width:550px;margin:auto}
+footer{text-align:center;border-top:1px solid #59462a;padding:30px 15px;color:#c6a76e;font-size:13px}
+.spark{position:fixed;width:3px;height:3px;border-radius:50%;background:#edc36f;box-shadow:0 0 8px #edc36f;pointer-events:none;animation:drift linear infinite;opacity:.4}
+@keyframes drift{
+from{transform:translateY(105vh);opacity:0}
+30%{opacity:.65}
+to{transform:translateY(-10vh);opacity:0}
+}
+.news-list{display:grid;gap:20px}
+.news-card{padding:20px;background:linear-gradient(145deg,#1c191a,#121215);border:1px solid #59462a;border-radius:18px;overflow-wrap:anywhere;overflow:hidden}
+.news-card p{white-space:pre-wrap}
+.news-label{color:#efcc83;font-size:13px;letter-spacing:2px;font-weight:700}
+.news-status{font-size:13px;color:#b4aa96}
+.news-date{font-size:12px;color:#aaa092;margin-top:5px}
+.news-media{display:grid;gap:12px;margin:15px 0}
+.news-media img,.news-media video{display:block;width:100%;max-height:550px;object-fit:contain;border-radius:12px;background:#080808;border:1px solid #59462a}
+.news-link{display:block;padding:12px;margin-top:16px;text-align:center;border:1px solid #d9b46d;border-radius:10px;color:#efcc83;text-decoration:none;font-weight:700}
+.news-link:hover{background:#d9b46d;color:#17120b}
+.subscriber-box{max-width:420px;margin:30px auto;padding:28px;text-align:center;border:1px solid #d9b46d;border-radius:22px;background:linear-gradient(145deg,#211b13,#111114);box-shadow:0 0 30px #c9974320}
+.subscriber-icon{font-size:36px}
+.subscriber-count{font-size:64px;font-weight:800;line-height:1.3;color:#efcc83;text-shadow:0 0 25px #c9974355}
+.subscriber-label{color:#efcc83;letter-spacing:2px;font-size:14px}
+.subscriber-status{color:#b4aa96;font-size:12px;margin-top:12px}
+.winner-card{text-align:center;padding:30px 20px;border:1px solid #d9b46d;border-radius:22px;background:linear-gradient(145deg,#292015,#121216);box-shadow:0 0 25px #c9974318;overflow-wrap:anywhere}
+.winner-icon{font-size:55px;filter:drop-shadow(0 0 15px #d9b46d55)}
+.winner-name{color:#efcc83;font-size:22px;font-weight:800;margin:12px 0}
+.winner-label{font-size:12px;letter-spacing:2px;color:#c6a76e}
+.owner-card{position:relative;max-width:550px;margin:25px auto;padding:35px 18px;overflow:hidden;border:1px solid #b981ff;border-radius:28px;background:radial-gradient(ellipse at top,#42205c,#181020 55%,#100d16);box-shadow:0 0 35px #9333ea40}
+.owner-medallion{width:190px;max-width:100%;aspect-ratio:1;margin:0 auto 25px;border:2px solid #efcc83;border-radius:50%;background:radial-gradient(circle,#7133ac,#170d24 75%);box-shadow:0 0 30px #a855f780,inset 0 0 25px #a855f750;display:flex;align-items:center;justify-content:center;position:relative}
+.owner-medallion:before{content:"";position:absolute;inset:7px;border:1px dashed #d8b4fe;border-radius:50%;pointer-events:none}
+.owner-medallion .owl{width:150px;max-width:90%}
+.owner-rank{color:#efcc83;font-size:11px;font-weight:800;letter-spacing:3px;margin:15px 0}
+.owner-name{font-size:clamp(19px,5vw,28px);font-weight:800;overflow-wrap:anywhere;color:#e9d5ff}
+@supports(background-clip:text) or (-webkit-background-clip:text){
+.owner-name{background:linear-gradient(90deg,#c084fc,#fff1bd,#e9d5ff,#c084fc);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ownerShine 5s linear infinite}
+}
+@keyframes ownerShine{from{background-position:0%}to{background-position:300%}}
+.owner-role{color:#efcc83;font-size:15px;margin:15px 0}
+.owner-divider{height:1px;background:linear-gradient(90deg,transparent,#b981ff,#d9b46d,transparent);margin:25px 0}
+.owner-quote{color:#d8b4fe;font-style:italic}
+.owner-badge{display:block;padding:14px;margin-top:25px;border:1px solid #b981ff;border-radius:12px;background:#9333ea15;color:#e9d5ff;font-weight:700;text-decoration:none}
+.owner-badge:hover{background:#9333ea40}
+.owner-star{position:absolute;color:#efcc83;pointer-events:none;animation:ownerTwinkle 3s infinite alternate}
+@keyframes ownerTwinkle{from{opacity:.2;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+.menu-footer .owner-medallion{width:120px;margin:0 auto 20px}
+.menu-footer .owner-medallion .owl{width:95px}
+.menu-footer .owner-name{font-size:19px}
+.menu-community{color:#efcc83;font-size:15px;letter-spacing:2px;font-weight:800}
+.menu-signature{color:#d8b4fe;margin-top:12px}
+@media(prefers-reduced-motion:reduce){
+.spark{display:none}
+.owl,.owner-name,.owner-star{animation:none}
+html{scroll-behavior:auto}
+.side-menu,.menu-overlay{transition:none}
+}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div id="particles" aria-hidden="true"></div>
+<header>
+<a class="brand" href="#home">♛ NFT.tg</a>
+<button class="menu-button" id="menu-button" aria-label="Открыть меню" aria-expanded="false" aria-controls="side-menu">☰</button>
+</header>
+<div class="menu-overlay" id="menu-overlay"></div>
+<nav class="side-menu" id="side-menu" aria-label="Навигация" inert>
+<div class="menu-top">
+<div class="menu-title">♛ NFT.tg</div>
+<button class="menu-close" id="menu-close" aria-label="Закрыть меню">×</button>
+</div>
+<div class="menu-links">
+<a href="#home">🏠 Главная</a>
+<a href="#subscribers">👥 Подписчики</a>
+<a href="#community">🎁 Наше сообщество</a>
+<a href="#news">📰 Новости</a>
+<a href="#winners">🏆 Победители</a>
+<a href="#team">🛡️ Администрация</a>
+<a href="https://t.me/owls_gift">✈️ Telegram-канал</a>
+<a href="https://t.me/+i1W0RE5fsuFhZjVi">💬 Чат общения</a>
+</div>
+<div class="menu-footer">
+<div class="owner-medallion">
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова NFT.tg"><use href="#nftOwlArt"/></svg>
+</div>
+<div class="menu-community">✦ NFT.tg COMMUNITY ✦</div>
+<div class="owner-divider"></div>
+<div class="owner-name">꧁༺𝓕𝓸𝓵𝓵𝓸𝔀 𝓙𝓮𝓼𝓾𝓼.༻꧂</div>
+<div class="owner-rank">✦ FOUNDER &amp; OWNER ✦</div>
+<div class="menu-signature">С теплом и душой.</div>
+</div>
+</nav>
+<main>
+<div class="hero" id="home">
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова NFT.tg">
+<defs>
+<linearGradient id="purpleBody" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#e9d5ff"/>
+<stop offset="25%" stop-color="#a855f7"/>
+<stop offset="65%" stop-color="#581c87"/>
+<stop offset="100%" stop-color="#160b30"/>
+</linearGradient>
+<linearGradient id="purpleWing" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#c084fc"/>
+<stop offset="50%" stop-color="#6d28d9"/>
+<stop offset="100%" stop-color="#240b46"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff2bd"/>
+<stop offset="50%" stop-color="#d4a64e"/>
+<stop offset="100%" stop-color="#80521b"/>
+</linearGradient>
+<radialGradient id="eye">
+<stop offset="0%" stop-color="#ffffff"/>
+<stop offset="45%" stop-color="#e9d5ff"/>
+<stop offset="75%" stop-color="#a855f7"/>
+<stop offset="100%" stop-color="#581c87"/>
+</radialGradient>
+<radialGradient id="halo">
+<stop offset="0%" stop-color="#9333ea" stop-opacity=".35"/>
+<stop offset="100%" stop-color="#9333ea" stop-opacity="0"/>
+</radialGradient>
+<filter id="eyeGlow">
+<feGaussianBlur stdDeviation="3" result="blur"/>
+<feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<g id="feather">
+<path d="M0 0 Q20 5 14 35 Q2 26 0 0Z" fill="url(#purpleWing)" stroke="#c084fc" stroke-width=".8"/>
+</g>
+<g id="wing">
+<path d="M64 105 Q15 119 27 173 Q35 207 81 225 L91 139Z" fill="url(#purpleWing)" stroke="url(#gold)" stroke-width="2"/>
+<use href="#feather" transform="translate(34 125) rotate(-18) scale(1.2)"/>
+<use href="#feather" transform="translate(50 132) rotate(-12) scale(1.3)"/>
+<use href="#feather" transform="translate(38 157) rotate(-20) scale(1.3)"/>
+<use href="#feather" transform="translate(55 166) rotate(-10) scale(1.3)"/>
+<use href="#feather" transform="translate(53 190) rotate(-20)"/>
+</g>
+<g id="nftOwlArt">
+<circle cx="120" cy="130" r="116" fill="url(#halo)"/>
+<circle cx="120" cy="130" r="110" fill="none" stroke="#a855f7" stroke-width=".7" opacity=".5"/>
+<circle cx="120" cy="130" r="103" fill="none" stroke="#d4a64e" stroke-width=".6" stroke-dasharray="2 9"/>
+<path d="M120 5 L126 19 L120 33 L114 19Z" fill="url(#gold)"/>
+<path d="M62 107 Q45 159 72 210 Q120 252 168 210 Q195 159 178 107Z" fill="url(#purpleBody)" stroke="url(#gold)" stroke-width="2"/>
+<use href="#wing"/>
+<use href="#wing" transform="translate(240 0) scale(-1 1)"/>
+<g stroke="#d8b4fe" stroke-width="1" opacity=".75" fill="#581c87">
+<path d="M91 142 Q105 153 120 142 Q115 166 105 171 Q95 165 91 142Z"/>
+<path d="M120 142 Q135 153 149 142 Q145 165 135 171 Q125 166 120 142Z"/>
+<path d="M101 174 Q120 184 139 174 Q132 202 120 207 Q108 202 101 174Z"/>
+<path d="M84 171 Q95 180 103 174 Q101 194 94 198Z"/>
+<path d="M156 171 Q145 180 137 174 Q139 194 146 198Z"/>
+</g>
+<path d="M42 31 L79 53 Q120 30 161 53 L198 31 L186 94 Q182 135 120 158 Q58 135 54 94Z" fill="url(#purpleBody)" stroke="url(#gold)" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M48 38 L80 62 L64 75Z" fill="#d8b4fe"/>
+<path d="M192 38 L160 62 L176 75Z" fill="#d8b4fe"/>
+<path d="M62 80 Q87 52 120 87 Q153 52 178 80 Q188 112 157 133 L120 151 L83 133 Q52 112 62 80Z" fill="#24103f" stroke="#b983ff" stroke-width="2"/>
+<circle cx="88" cy="100" r="25" fill="#130b26" stroke="url(#gold)" stroke-width="2.5"/>
+<circle cx="152" cy="100" r="25" fill="#130b26" stroke="url(#gold)" stroke-width="2.5"/>
+<g filter="url(#eyeGlow)">
+<circle cx="88" cy="100" r="15" fill="url(#eye)"/>
+<circle cx="152" cy="100" r="15" fill="url(#eye)"/>
+</g>
+<ellipse cx="88" cy="100" rx="5" ry="11" fill="#10051c"/>
+<ellipse cx="152" cy="100" rx="5" ry="11" fill="#10051c"/>
+<circle cx="84" cy="94" r="4" fill="#fff"/>
+<circle cx="148" cy="94" r="4" fill="#fff"/>
+<path d="M65 73 Q91 65 113 91 L105 77 Q84 59 65 73Z" fill="url(#gold)"/>
+<path d="M175 73 Q149 65 127 91 L135 77 Q156 59 175 73Z" fill="url(#gold)"/>
+<path d="M109 119 L131 119 L120 140Z" fill="url(#gold)" stroke="#fff2bd" stroke-width="1"/>
+<path d="M120 42 L132 57 L120 74 L108 57Z" fill="#c084fc" stroke="url(#gold)" stroke-width="2"/>
+<path d="M120 42 L120 74 L108 57Z" fill="#e9d5ff" opacity=".65"/>
+<g fill="url(#gold)">
+<path d="M88 219 Q79 231 87 235 L95 225 L101 235 L107 220Z"/>
+<path d="M133 220 L139 235 L145 225 L153 235 Q161 231 152 219Z"/>
+</g>
+<g fill="#e9d5ff">
+<path d="M21 64 L24 73 L33 76 L24 79 L21 88 L18 79 L9 76 L18 73Z"/>
+<path d="M219 64 L222 73 L231 76 L222 79 L219 88 L216 79 L207 76 L216 73Z"/>
+<path d="M15 194 L18 201 L25 204 L18 207 L15 214 L12 207 L5 204 L12 201Z"/>
+<path d="M225 194 L228 201 L235 204 L228 207 L225 214 L222 207 L215 204 L222 201Z"/>
+</g>
+<path d="M120 235 L127 245 L120 255 L113 245Z" fill="url(#gold)"/>
+</g>
+</defs>
+<use href="#nftOwlArt"/>
+</svg>
+<h1>NFT.tg</h1>
+<div class="official-label">ОФИЦИАЛЬНЫЙ САЙТ СООБЩЕСТВА</div>
+<h2>Мир коллекционных подарков Telegram</h2>
+<p>Новости, творчество и дружное сообщество.</p>
+<div class="buttons">
+<a class="btn" href="https://t.me/owls_gift">Telegram-канал</a>
+<a class="btn alt" href="https://t.me/+i1W0RE5fsuFhZjVi">Чат общения</a>
+</div>
+<div class="subscriber-box" id="subscribers">
+<div class="subscriber-icon">👥</div>
+<div class="subscriber-label">НАШЕ СООБЩЕСТВО</div>
+<div class="subscriber-count" id="subscriber-count">—</div>
+<div class="subscriber-label">ПОДПИСЧИКОВ TELEGRAM</div>
+<div class="subscriber-status" id="subscriber-status">Загрузка статистики...</div>
+</div>
+</div>
+<section id="community">
+<h2>Наше сообщество</h2>
+<div class="grid">
+<article class="tile"><span class="symbol">🎁</span><h3>Подарки</h3><p>Знакомство с цифровыми коллекциями.</p></article>
+<article class="tile"><span class="symbol">🏆</span><h3>Конкурсы</h3><p>Творческие задания и события сообщества.</p></article>
+<article class="tile"><span class="symbol">✦</span><h3>Новости</h3><p>Обновления и интересные события в канале.</p></article>
+<article class="tile"><span class="symbol">🛡️</span><h3>Безопасность</h3><p>Не передавайте пароли, коды входа и данные кошельков.</p></article>
+</div>
+</section>
+<section id="news">
+<h2>📰 Новости сообщества</h2>
+<p>Последние публикации NFT.tg</p>
+<p class="news-status" id="news-status">Загрузка новостей...</p>
+<div class="news-list" id="news-list"></div>
+</section>
+<section id="winners">
+<h2>🏆 Победители конкурсов</h2>
+<p>Поздравляем победителей нашего сообщества!</p>
+<div class="grid" id="winners-list"></div>
+<p class="news-status" id="winners-status">Загрузка победителей...</p>
+</section>
+<section class="team" id="team">
+<h2>Администрация</h2>
+<div class="owner-card">
+<span class="owner-star" aria-hidden="true" style="top:8%;left:10%">✦</span>
+<span class="owner-star" aria-hidden="true" style="top:15%;right:10%;animation-delay:1s">✧</span>
+<span class="owner-star" aria-hidden="true" style="top:40%;left:6%;animation-delay:2s">✧</span>
+<span class="owner-star" aria-hidden="true" style="top:45%;right:7%">✦</span>
+<span class="owner-star" aria-hidden="true" style="bottom:15%;left:8%">✦</span>
+<span class="owner-star" aria-hidden="true" style="bottom:8%;right:10%;animation-delay:1s">✧</span>
+<div class="owner-medallion">
+<svg class="owl" viewBox="0 0 240 260" role="img" aria-label="Аметистовая сова владельца"><use href="#nftOwlArt"/></svg>
+</div>
+<div class="owner-rank">✦ FOUNDER &amp; OWNER ✦</div>
+<div class="owner-name">꧁༺𝓕𝓸𝓵𝓵𝓸𝔀 𝓙𝓮𝓼𝓾𝓼.༻꧂</div>
+<div class="owner-role">Владелец и основатель NFT.tg</div>
+<div class="owner-divider"></div>
+<p class="owner-quote">Создаём сообщество с теплом и душой.</p>
+<p>Команда сообщества помогает поддерживать дружелюбное общение.</p>
+<p>🖤 「𝑺𝑶𝑽𝑨」</p>
+<a class="owner-badge" href="https://t.me/owls_gift">♛ Сообщество NFT.tg</a>
+</div>
+</section>
+<section class="team">
+<h2>Присоединяйтесь к сообществу</h2>
+<a class="btn" href="https://t.me/owls_gift">Открыть канал</a>
+</section>
+</main>
+<footer>
+© 2026 NFT.tg — официальный сайт сообщества.
+<br>Независимый проект, не связанный с компанией Telegram.
+<br><br><a href="https://owlsgift.com/">owlsgift.com</a>
+<br><br>🖤 「𝑺𝑶𝑽𝑨」С теплом и душой.
+</footer>
+<script>
+const menu=document.getElementById('side-menu');
+const overlay=document.getElementById('menu-overlay');
+const menuButton=document.getElementById('menu-button');
+const closeButton=document.getElementById('menu-close');
+
+function openMenu(){
+    menu.inert=false;
+    menu.classList.add('active');
+    overlay.classList.add('active');
+    menuButton.setAttribute('aria-expanded','true');
+    document.body.style.overflow='hidden';
+    closeButton.focus();
+}
+function closeMenu(){
+    menu.classList.remove('active');
+    overlay.classList.remove('active');
+    menuButton.setAttribute('aria-expanded','false');
+    document.body.style.overflow='';
+    menuButton.focus({preventScroll:true});
+    menu.inert=true;
+}
+menuButton.addEventListener('click',openMenu);
+closeButton.addEventListener('click',closeMenu);
+overlay.addEventListener('click',closeMenu);
+menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
+document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && menu.classList.contains('active'))closeMenu();
+});
+const root=document.getElementById('particles');
+for(let i=0;i<28;i++){
+    const s=document.createElement('i');
+    s.className='spark';
+    s.style.left=(i*37%100)+'%';
+    s.style.animationDuration=(9+i%11)+'s';
+    s.style.animationDelay=(-i*1.7)+'s';
+    root.appendChild(s);
+}
+function safeUrl(value){
+    try{
+        const url=new URL(value);
+        return url.protocol==='https:'?url.href:null;
+    }catch{return null;}
+}
+const base='https://raw.githubusercontent.com/evgenijzorov199-maker/nft-tg/main/';
+let previousNews='';
+async function loadNews(){
+    const list=document.getElementById('news-list');
+    const status=document.getElementById('news-status');
+    try{
+        const response=await fetch(base+'news.json',{cache:'no-store'});
+        if(!response.ok)throw new Error();
+        const posts=await response.json();
+        if(!Array.isArray(posts))throw new Error();
+        const snapshot=JSON.stringify(posts);
+        if(snapshot===previousNews){
+            status.textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');
+            return;
+        }
+        const fragment=document.createDocumentFragment();
+        posts.slice(0,10).forEach(post=>{
+            if(!post || typeof post.text!=='string')return;
+            const card=document.createElement('article');
+            card.className='news-card';
+            const label=document.createElement('div');
+            label.className='news-label';
+            label.textContent='♛ NFT.tg';
+            card.appendChild(label);
+            if(post.date){
+                const parsedDate=new Date(post.date);
+                if(!isNaN(parsedDate.getTime())){
+                    const date=document.createElement('div');
+                    date.className='news-date';
+                    date.textContent=parsedDate.toLocaleString('ru-RU');
+                    card.appendChild(date);
+                }
+            }
+            const media=document.createElement('div');
+            media.className='news-media';
+            if(Array.isArray(post.photos)){
+                post.photos.forEach(src=>{
+                    const url=safeUrl(src);
+                    if(!url)return;
+                    const img=document.createElement('img');
+                    img.src=url;
+                    img.alt='Фото публикации NFT.tg';
+                    img.loading='lazy';
+                    img.onerror=()=>img.remove();
+                    media.appendChild(img);
+                });
+            }
+            if(Array.isArray(post.videos)){
+                post.videos.forEach(src=>{
+                    const url=safeUrl(src);
+                    if(!url)return;
+                    const video=document.createElement('video');
+                    video.src=url;
+                    video.controls=true;
+                    video.playsInline=true;
+                    video.preload='none';
+                    video.onerror=()=>video.remove();
+                    media.appendChild(video);
+                });
+            }
+            if(media.children.length)card.appendChild(media);
+            if(post.text){
+                const text=document.createElement('p');
+                text.textContent=post.text;
+                card.appendChild(text);
+            }
+            const postUrl=safeUrl(post.url);
+            if(postUrl && new URL(postUrl).hostname==='t.me'){
+                const link=document.createElement('a');
+                link.className='news-link';
+                link.href=postUrl;
+                link.target='_blank';
+                link.rel='noopener noreferrer';
+                link.textContent='✦ Открыть публикацию в Telegram';
+                card.appendChild(link);
+            }
+            fragment.appendChild(card);
+        });
+        if(!fragment.children.length)throw new Error();
+        list.replaceChildren(fragment);
+        previousNews=snapshot;
+        status.textContent='Последняя проверка: '+new Date().toLocaleTimeString('ru-RU');
+    }catch(error){
+        status.textContent='Не удалось обновить новости. Попробуем снова автоматически.';
+    }
+}
+
+let currentSubscribers=null;
 let counterFrame;
 
-function animateSubscribers(target) {
-    const element = document.getElementById('subscriber-count');
-    const start = currentSubscribers ?? 0;
-    currentSubscribers = target;
-
+function animateSubscribers(target){
+    const element=document.getElementById('subscriber-count');
+    const start=currentSubscribers??0;
+    currentSubscribers=target;
     cancelAnimationFrame(counterFrame);
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        element.textContent = target.toLocaleString('ru-RU');
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        element.textContent=target.toLocaleString('ru-RU');
         return;
     }
-
-    const startTime = performance.now();
-
-    function animate(now) {
-        const progress = Math.min((now - startTime) / 1200, 1);
-        const value = Math.round(start + (target - start) * progress);
-
-        element.textContent = value.toLocaleString('ru-RU');
-
-        if (progress < 1) {
-            counterFrame = requestAnimationFrame(animate);
-        }
+    const startTime=performance.now();
+    function animate(now){
+        const progress=Math.min((now-startTime)/1200,1);
+        const value=Math.round(start+(target-start)*progress);
+        element.textContent=value.toLocaleString('ru-RU');
+        if(progress<1)counterFrame=requestAnimationFrame(animate);
     }
-
-    counterFrame = requestAnimationFrame(animate);
+    counterFrame=requestAnimationFrame(animate);
 }
 
-async function loadSubscribers() {
-    const status = document.getElementById('subscriber-status');
+// Поддержка чисел и сокращений Telegram: 1940, 1 940, 1.94K, 1,94K, 1.2M.
+function parseSubscribers(raw){
+    if(typeof raw!=='number' && typeof raw!=='string')throw new Error('Некорректное число подписчиков');
+    const normalized=String(raw).trim().replace(/\s/g,'').replace(',','.').toUpperCase();
+    const match=normalized.match(/^(\d+(?:\.\d+)?)([KM])$/);
+    let count;
+    if(match){
+        count=Math.round(Number(match[1])*(match[2]==='K'?1000:1000000));
+    }else if(/^\d+$/.test(normalized)){
+        count=Number(normalized);
+    }else{
+        throw new Error('Неизвестный формат числа подписчиков');
+    }
+    if(!Number.isSafeInteger(count) || count<0)throw new Error('Некорректное число подписчиков');
+    return {count,approximate:Boolean(match)};
+}
+async function loadSubscribers(){
+    const status=document.getElementById('subscriber-status');
+    // Сначала исходный JSON из GitHub, затем резервная копия на сайте.
+    const paths=[base+'stats.json','./stats.json'];
+    for(const path of paths){
+        try{
+            const url=new URL(path,document.baseURI);
+            url.searchParams.set('t',Date.now());
+            const response=await fetch(url.href,{cache:'no-store'});
+            if(!response.ok)throw new Error('HTTP '+response.status);
+            const data=await response.json();
+            const {count,approximate}=parseSubscribers(data.subscribers??data['подписчики']);
+            if(currentSubscribers!==count)animateSubscribers(count);
+            const updatedValue=data.updated??data.updated_at??data['обновлено'];
+            const updated=updatedValue==null?null:new Date(updatedValue);
+            status.textContent=(updated&&!isNaN(updated.getTime())
+                ?'● Обновлено: '+updated.toLocaleString('ru-RU')
+                :'● Статистика загружена')+(approximate?' • Приблизительно':'');
+            return;
+        }catch(error){
+            console.warn('Не удалось загрузить статистику:',path,error);
+        }
+    }
+    status.textContent=currentSubscribers===null
+        ?'Не удалось обновить статистику'
+        :'Не удалось обновить статистику • Последние полученные данные';
+}
 
-    try {
-        const response = await fetch('./stats.json?t=' + Date.now(), {
-            cache: 'no-store'
+async function loadWinners(){
+    const list=document.getElementById('winners-list');
+    const status=document.getElementById('winners-status');
+    try{
+        const response=await fetch(base+'winners.json',{cache:'no-store'});
+        if(!response.ok)throw new Error();
+        const winners=await response.json();
+        if(!Array.isArray(winners))throw new Error();
+        const fragment=document.createDocumentFragment();
+        winners.forEach(winner=>{
+            if(!winner || typeof winner.name!=='string' || !winner.name.trim())return;
+            const card=document.createElement('article');
+            card.className='winner-card';
+            const icon=document.createElement('div');
+            icon.className='winner-icon';
+            icon.textContent='🏆';
+            const name=document.createElement('div');
+            name.className='winner-name';
+            name.textContent=winner.name;
+            const label=document.createElement('div');
+            label.className='winner-label';
+            label.textContent='ПОБЕДИТЕЛЬ NFT.tg';
+            card.append(icon,name,label);
+            fragment.appendChild(card);
         });
-
-        if (!response.ok) throw new Error();
-
-        const data = await response.json();
-        const raw = data.subscribers ?? data['подписчики'];
-
-        const normalized = String(raw ?? '')
-            .trim()
-            .replace(/\s/g, '')
-            .replace(',', '.')
-            .toUpperCase();
-
-        let count = Number(normalized);
-
-        if (/^\d+(\.\d+)?K$/.test(normalized)) {
-            count = Math.round(parseFloat(normalized) * 1000);
-        } else if (/^\d+(\.\d+)?M$/.test(normalized)) {
-            count = Math.round(parseFloat(normalized) * 1000000);
-        }
-
-        if (!normalized || !Number.isSafeInteger(count) || count < 0) {
-            throw new Error();
-        }
-
-        if (currentSubscribers !== count) {
-            animateSubscribers(count);
-        }
-
-        const updated = new Date(
-            data.updated ?? data.updated_at ?? data['обновлено']
-        );
-
-        const approximate = /[KM]$/.test(normalized)
-            ? ' • Приблизительно'
-            : '';
-
-        status.textContent = (
-            !isNaN(updated.getTime())
-                ? '● Обновлено: ' + updated.toLocaleString('ru-RU')
-                : '● Статистика загружена'
-        ) + approximate;
-
-    } catch (error) {
-        status.textContent = 'Не удалось обновить статистику';
+        const count=fragment.children.length;
+        list.replaceChildren(fragment);
+        status.textContent=count?'Всего победителей: '+count:'Пока нет победителей';
+    }catch(error){
+        status.textContent='Не удалось загрузить победителей';
     }
 }
+loadNews();
+loadSubscribers();
+loadWinners();
+setInterval(loadNews,300000);
+setInterval(loadSubscribers,300000);
+setInterval(loadWinners,30000);
+</script>
+</body>
+</html>
